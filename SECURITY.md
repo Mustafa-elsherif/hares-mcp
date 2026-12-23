@@ -23,5 +23,5 @@ Report a problem privately through **Security → Report a vulnerability** on th
 - **Changes on disk between the check and the use.** A path can be replaced by a link after Hares checked it.
 - **An approved host that forwards elsewhere.** Redirects happen inside the server, where Hares cannot see them.
 - **Reworded attacks in the scanner.** It finds known phrases only. In our own test it missed all 14 reworded attacks.
-- **Someone who can rewrite the whole log.** The chain shows edits, but a person with write access can build a new chain. Keep the last hash from `hares verify` somewhere else.
+- **Someone who can rewrite the whole log.** The chain shows edits, but a person with write access can build a new chain. Keep the last hash from `hares verify` somewhere else, and check later with `hares verify LOG --expect HASH`.
 - **Other MCP features.** Resources and prompts are closed, and only servers that run as a local program are supported.

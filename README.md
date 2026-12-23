@@ -58,7 +58,7 @@ When a call is refused, the agent gets the reason:
 
 > Blocked by Hares: this session already read untrusted content through read_file, so sensitive tools are closed; start a new session to use them
 
-`hares verify files.audit.jsonl` checks that nobody edited the log. A [commented policy](examples/files-and-mail.toml) shows every setting.
+`hares verify files.audit.jsonl` checks that nobody edited the log. Save the hash it prints somewhere else, and `--expect` that hash later to catch a log rebuilt from scratch. A [commented policy](examples/files-and-mail.toml) shows every setting.
 
 ## Does it work?
 
