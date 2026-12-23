@@ -33,4 +33,4 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 ignore = ["SIM905"]
-per-file-ignores = { "tests/*" = ["S101", "S105", "S603"], "scripts/*" = ["S603"], "src/hares/scan.py" = ["E501"], "src/hares/secrets.py" = ["E501"] }
+per-file-ignores = { "tests/*" = ["S101", "S105", "S311", "S603"], "scripts/*" = ["S603"], "src/hares/scan.py" = ["E501"], "src/hares/secrets.py" = ["E501"] }
