@@ -60,6 +60,17 @@ When a call is refused, the agent gets the reason:
 
 `hares verify files.audit.jsonl` checks that nobody edited the log. Save the hash it prints somewhere else, and `--expect` that hash later to catch a log rebuilt from scratch. A [commented policy](examples/files-and-mail.toml) shows every setting.
 
+### In a container
+
+To keep an untrusted server away from your files as well, run the guard and the server together in a container. Only the folder you mount is visible:
+
+```bash
+docker build -t hares .
+docker run --rm -i -v "$PWD/project:/work" hares run -- python /work/my_server.py
+```
+
+The image needs the server's own runtime, so for most servers you extend it with a line that installs the server.
+
 ## Does it work?
 
 | Test | Result |
