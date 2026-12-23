@@ -58,6 +58,11 @@ class Guard:
                 return self._drop("client-reply")
             if "id" not in message:
                 if method in _CLIENT_NOTICES:
+                    params = message.get("params")
+                    if method == "notifications/cancelled" and isinstance(params, dict):
+                        cancelled = params.get("requestId")
+                        if isinstance(cancelled, (str, int)):
+                            self._pending.pop(cancelled, None)
                     return Decision(forward=message)
                 return self._drop("client-notice")
             if request_id is None:

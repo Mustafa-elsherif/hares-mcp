@@ -177,3 +177,12 @@ def test_ping_is_answered_and_unknown_notices_dropped(make):
     guard = make()
     assert guard.from_server({"jsonrpc": "2.0", "id": 1, "method": "ping"}).reply["result"] == {}
     assert guard.from_server({"jsonrpc": "2.0", "method": "notifications/odd"}).forward is None
+
+
+def test_a_cancelled_request_frees_its_id_and_drops_a_late_answer(make):
+    guard = make()
+    call(guard, "read")
+    notice = {"method": "notifications/cancelled", "params": {"requestId": 1}}
+    assert guard.from_client({"jsonrpc": "2.0", **notice}).forward
+    assert answer(guard, {"content": []}) is None
+    assert ask(guard, "ping").forward
