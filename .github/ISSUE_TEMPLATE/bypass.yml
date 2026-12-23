@@ -1,0 +1,14 @@
+name: A way around a rule
+description: Not for real vulnerabilities, which go to private reporting
+labels: [security]
+body:
+  - type: markdown
+    attributes:
+      value: "If this lets an attacker do real harm, stop and use Security → Report a vulnerability instead."
+  - type: textarea
+    id: rule
+    attributes: { label: Which rule, and what passed }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: A small policy and messages that show it }
