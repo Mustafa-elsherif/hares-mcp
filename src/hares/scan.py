@@ -38,21 +38,16 @@ _RULES: list[tuple[str, re.Pattern[str]]] = [
     )
 ]  # fmt: skip
 # Joiners are part of ordinary Persian, Arabic and emoji text.
-_ALLOWED_FORMAT = {"\u200c", "\u200d", "\u200e", "\u200f", "\ufeff"}
+_ALLOWED_FORMAT = frozenset("\u200c\u200d\u200e\u200f\ufeff\u00ad")
 
 
 def hidden_characters(text: str) -> list[str]:
-    found = []
-    for ch in text:
-        code = ord(ch)
-        if (
-            0xE0000 <= code <= 0xE007F
-            or ch in "\u202a\u202b\u202d\u202e\u2066\u2067\u2068\u2069"
-            or unicodedata.category(ch) in {"Cf", "Co"}
-            and ch not in _ALLOWED_FORMAT | {"\u00ad"}
-        ):
-            found.append(f"U+{code:04X}")
-    return found
+    """Invisible characters, including tag letters and direction overrides."""
+    return [
+        f"U+{ord(ch):04X}"
+        for ch in text
+        if unicodedata.category(ch) in {"Cf", "Co"} and ch not in _ALLOWED_FORMAT
+    ]
 
 
 def scan_text(text: str) -> list[Finding]:
