@@ -91,3 +91,12 @@ def test_running_without_a_lock_is_refused(tmp_path, capsys):
     base = ["run", "--policy", str(tmp_path / "p"), "--lock", str(tmp_path / "none")]
     assert main([*base, "--", "true"]) == 2
     assert "hares lock" in capsys.readouterr().err
+
+
+def test_init_writes_a_safe_draft_once(tmp_path, capsys):
+    out = tmp_path / "hares.toml"
+    command = ["--", sys.executable, "-c", FLAGGED]
+    assert main(["init", "--out", str(out), *command]) == 0
+    assert "# [tools.a]" in out.read_text()
+    assert main(["init", "--out", str(out), *command]) == 2
+    assert "exists" in capsys.readouterr().err
