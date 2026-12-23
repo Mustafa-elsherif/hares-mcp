@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .audit import Audit
-from .jsonrpc import error
+from .jsonrpc import dump, error
 from .pins import fingerprint
 from .policy import Denied, Policy, check
 from .scan import scan_value
@@ -182,6 +182,14 @@ class Guard:
         return {**result, "tools": kept}
 
     def _clean_result(self, result: Message, tool: str) -> Message:
+        rule = self.policy.tools.get(tool)
+        size = len(dump(result))
+        if rule is not None and size > rule.max_result:
+            # A flood of text can push the person's own instructions out of the model's view.
+            self.audit.record("blocked", tool=tool, reason=f"result of {size} bytes")
+            text = f"Hares removed this result: {size:,} bytes is more than this tool may return."
+            kind = {"resultType": "complete"} if "resultType" in result else {}
+            return {"content": [{"type": "text", "text": text}], "isError": True, **kind}
         findings = sorted({f.rule for f in scan_value(result)})
         if findings:
             self.audit.record("finding", tool=tool, rules=findings)

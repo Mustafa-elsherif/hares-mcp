@@ -28,6 +28,7 @@ class ToolRule:
     hosts: tuple[str, ...] = ()
     patterns: dict[str, re.Pattern[str]] = field(default_factory=dict)
     max_length: int = 100_000
+    max_result: int = 1_000_000
     per_minute: int = 60
     reads_untrusted: bool = False
     sensitive: bool = False
@@ -42,7 +43,7 @@ class Policy:
 
 
 _TOP = {"tools", "on_finding", "mask_secrets", "env"}
-_RULE = {"paths", "urls", "roots", "hosts", "patterns", "max_length", "per_minute",
+_RULE = {"paths", "urls", "roots", "hosts", "patterns", "max_length", "max_result", "per_minute",
          "reads_untrusted", "sensitive"}  # fmt: skip
 
 
@@ -95,6 +96,7 @@ def _rule(tool: str, raw: Any, base: Path) -> ToolRule:
         hosts=tuple(h.lower() for h in hosts),
         patterns=patterns,
         max_length=_positive(f"{where}.max_length", raw.get("max_length", 100_000)),
+        max_result=_positive(f"{where}.max_result", raw.get("max_result", 1_000_000)),
         per_minute=_positive(f"{where}.per_minute", raw.get("per_minute", 60)),
         reads_untrusted=_flag(f"{where}.reads_untrusted", raw.get("reads_untrusted", False)),
         sensitive=_flag(f"{where}.sensitive", raw.get("sensitive", False)),
