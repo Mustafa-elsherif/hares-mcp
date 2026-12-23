@@ -186,3 +186,15 @@ def test_a_cancelled_request_frees_its_id_and_drops_a_late_answer(make):
     assert guard.from_client({"jsonrpc": "2.0", **notice}).forward
     assert answer(guard, {"content": []}) is None
     assert ask(guard, "ping").forward
+
+
+def test_oversized_results_are_replaced(clock):
+    tool = {"name": "read", "inputSchema": {}}
+    guard = Guard(Policy({"read": ToolRule(max_result=500)}), {"read": fingerprint(tool)},
+                  Audit(None), clock)  # fmt: skip
+    listing(guard, [tool])
+    call(guard, "read")
+    out = answer(guard, {"content": [{"type": "text", "text": "x" * 600}]})
+    assert out["result"]["isError"] and "x" * 600 not in str(out)
+    call(guard, "read", request_id=2)
+    assert answer(guard, {"content": [{"type": "text", "text": "short"}]}, 2)["result"]["content"]
