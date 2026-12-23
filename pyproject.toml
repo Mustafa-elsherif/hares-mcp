@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hares-mcp"
+version = "0.1.0"
+description = "A guard that sits between an AI agent and its MCP servers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mustafa ElSherif" }]
+keywords = ["mcp", "ai-agents", "security", "prompt-injection", "llm"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mcp>=2.3,<3"]
+
+[project.scripts]
+hares = "hares.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hares"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["SIM905"]
+per-file-ignores = { "tests/*" = ["S101", "S105", "S603"], "scripts/*" = ["S603"] }
