@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from hares.policy import Denied, PolicyError, check, load
@@ -84,3 +86,8 @@ def test_patterns_and_length(tmp_path):
 def test_a_wrong_policy_stops_the_start(tmp_path, text):
     with pytest.raises(PolicyError):
         make(tmp_path, text)
+
+
+def test_the_example_policy_is_valid():
+    example = Path(__file__).parent.parent / "examples" / "files-and-mail.toml"
+    assert load(example).tools["send_email"].sensitive

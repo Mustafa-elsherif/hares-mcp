@@ -1,0 +1,22 @@
+# A file server and a mail tool. Tools that are not named here do not exist for the agent.
+
+on_finding = "block"      # or "warn": keep the text and add a notice
+mask_secrets = true       # remove credentials from results, refuse them in arguments
+env = []                  # variables the server may see besides PATH, HOME and similar
+
+[tools.read_file]
+paths = ["path"]          # arguments that hold a path
+roots = ["./project"]     # folders they must stay in, relative to this file
+reads_untrusted = true    # after this call, sensitive tools close for the session
+
+[tools.fetch]
+urls = ["url"]
+hosts = ["docs.python.org", "*.wikipedia.org"]
+reads_untrusted = true
+per_minute = 20
+
+[tools.send_email]
+sensitive = true
+
+[tools.send_email.patterns]
+to = '[a-z.]+@example\.com'
