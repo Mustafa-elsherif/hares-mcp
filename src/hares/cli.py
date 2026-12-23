@@ -1,4 +1,8 @@
-"""``hares init`` drafts a policy, ``hares lock`` approves tools, ``hares run`` guards a server, ``hares verify`` checks a log."""
+"""Command line for Hares.
+
+``init`` drafts a policy, ``lock`` approves tools, ``run`` guards a server and
+``verify`` checks a log.
+"""
 
 from __future__ import annotations
 
