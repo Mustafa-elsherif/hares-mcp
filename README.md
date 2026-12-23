@@ -22,7 +22,7 @@ It is plain Python with no runtime dependencies.
 pip install git+https://github.com/Mustafa-elsherif/hares-mcp
 ```
 
-**1. Write the rules** in `hares.toml`:
+**1. Write the rules** in `hares.toml`. `hares init -- python my_server.py` drafts one from the server's tools with every tool disabled, for you to review:
 
 ```toml
 [tools.read_file]

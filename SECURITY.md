@@ -10,6 +10,7 @@ Report a problem privately through **Security → Report a vulnerability** on th
 | A server that changes a tool after you approved it | Every definition is compared with its fingerprint in `hares.lock` |
 | Text in a page or file that takes over the agent | After a tool marked `reads_untrusted` is called, tools marked `sensitive` close until a new session |
 | Paths and addresses outside the allowed ones | Links and `..` are resolved first. Addresses must be https, on an allowed host and the standard port |
+| A flood of text that pushes your instructions out of view | Each tool has a result size limit, one million bytes unless set |
 | Credentials that leak through a tool | Masked in results, refused in arguments |
 | A server that reads your environment | It receives a few basic variables and the ones the policy names |
 | A server that speaks to the model or to you directly | Sampling, elicitation and every other request from the server are refused |
