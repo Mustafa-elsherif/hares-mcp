@@ -1,4 +1,4 @@
-"""``hares lock`` approves tools, ``hares run`` guards a server, ``hares verify`` checks a log."""
+"""``hares init`` drafts a policy, ``hares lock`` approves tools, ``hares run`` guards a server, ``hares verify`` checks a log."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .audit import Audit, BrokenLog, verify
 from .guard import Guard
+from .init import draft
 from .jsonrpc import BadMessage, dump, parse
 from .pins import LockError, read, write
 from .policy import Policy, PolicyError, load
@@ -127,6 +128,9 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--accept", action="append", default=[], metavar="TOOL",
                              help="approve this tool although it was flagged")  # fmt: skip
         sub.add_argument("command", nargs=argparse.REMAINDER, metavar="-- command")
+    first = commands.add_parser("init", help="write a first policy from the server's tools")
+    first.add_argument("--out", type=Path, default=Path("hares.toml"))
+    first.add_argument("command", nargs=argparse.REMAINDER, metavar="-- command")
     check_log = commands.add_parser("verify", help="check that a log was not edited")
     check_log.add_argument("log", type=Path)
     args = parser.parse_args(argv)
@@ -139,6 +143,13 @@ def main(argv: list[str] | None = None) -> int:
         command = args.command[1:] if args.command[:1] == ["--"] else args.command
         if not command:
             parser.error("give the server command after --")
+        if args.action == "init":
+            if args.out.exists():
+                print(f"hares: {args.out} exists; remove it or choose --out", file=sys.stderr)
+                return 2
+            args.out.write_text(draft(list_tools(command, [])), encoding="utf-8")
+            print(f"wrote {args.out}; enable tools by removing '#' in front of their lines")
+            return 0
         policy = load(args.policy)
         if args.action == "lock":
             return lock(command, policy, args.lock, args.yes, set(args.accept))
