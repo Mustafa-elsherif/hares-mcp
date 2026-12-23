@@ -15,7 +15,7 @@ import threading
 from collections.abc import Sequence
 from pathlib import Path
 
-from .audit import Audit, BrokenLog, verify
+from .audit import Audit, BrokenLog, contains, verify
 from .guard import Guard
 from .init import draft
 from .jsonrpc import BadMessage, dump, parse
@@ -137,12 +137,18 @@ def main(argv: list[str] | None = None) -> int:
     first.add_argument("command", nargs=argparse.REMAINDER, metavar="-- command")
     check_log = commands.add_parser("verify", help="check that a log was not edited")
     check_log.add_argument("log", type=Path)
+    check_log.add_argument("--expect", metavar="HASH",
+                           help="the last hash you saved earlier; the log must still contain it")  # fmt: skip
     args = parser.parse_args(argv)
 
     try:
         if args.action == "verify":
             count, last = verify(args.log)
             print(f"{count} records, last hash {last}")
+            if args.expect and not contains(args.log, args.expect):
+                print("hares: the saved hash is not in the log; records were removed or the "
+                      "log was rebuilt", file=sys.stderr)  # fmt: skip
+                return 1
             return 0
         command = args.command[1:] if args.command[:1] == ["--"] else args.command
         if not command:

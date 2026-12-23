@@ -51,6 +51,12 @@ class Audit:
             self._file = None
 
 
+def contains(path: str | Path, digest: str) -> bool:
+    """True when a record with this hash is in the log. Use it with a hash kept elsewhere."""
+    with Path(path).open(encoding="utf-8") as file:
+        return any(json.loads(line).get("hash") == digest for line in file if line.strip())
+
+
 class BrokenLog(ValueError):
     """The log was edited, reordered or cut in the middle."""
 
