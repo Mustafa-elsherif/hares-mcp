@@ -137,8 +137,9 @@ def main(argv: list[str] | None = None) -> int:
     first.add_argument("command", nargs=argparse.REMAINDER, metavar="-- command")
     check_log = commands.add_parser("verify", help="check that a log was not edited")
     check_log.add_argument("log", type=Path)
-    check_log.add_argument("--expect", metavar="HASH",
-                           help="the last hash you saved earlier; the log must still contain it")  # fmt: skip
+    check_log.add_argument(
+        "--expect", metavar="HASH", help="a hash saved earlier, which the log must still contain"
+    )
     args = parser.parse_args(argv)
 
     try:
