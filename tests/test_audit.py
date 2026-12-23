@@ -62,3 +62,16 @@ def test_threads_do_not_break_the_chain(tmp_path):
     for t in threads:
         t.join()
     assert verify(tmp_path / "t")[0] == 200
+
+
+def test_a_saved_hash_catches_a_rebuilt_log(log, tmp_path, capsys):
+    from hares.cli import main
+
+    _, saved = verify(log)
+    assert main(["verify", str(log), "--expect", saved]) == 0
+    rebuilt = tmp_path / "new.jsonl"
+    audit = Audit(rebuilt)  # A clean chain with nothing incriminating in it.
+    audit.record("allowed", tool="t0")
+    audit.close()
+    assert main(["verify", str(rebuilt), "--expect", saved]) == 1
+    assert "rebuilt" in capsys.readouterr().err
