@@ -16,6 +16,18 @@ An agent that can read a web page and send an email can be told by the page to s
 
 It is plain Python with no runtime dependencies.
 
+[**See eight sessions at the gate**](https://mustafa-elsherif.github.io/hares-mcp/) · [Evaluation](docs/evaluation.md) · [Architecture](docs/architecture.md)
+
+![Bab Zuwayla, the southern gate of medieval Cairo, beside the project's three headline numbers](docs/images/hero.webp)
+
+*Hares* (حارس) is Arabic for a guard or gatekeeper. The page is built around Bab Zuwayla, the gate in Cairo's southern wall, and replays eight short sessions that were run through the real guard by [`scripts/record_sessions.py`](scripts/record_sessions.py). Every verdict and reason on it is the guard's own output, and a test fails if the page and the guard ever disagree.
+
+![A page gives an order: the fetch passes, the answer passes, and the email that follows is refused because the session read the open web](docs/images/session-page.webp)
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="On a phone the lanes stack in the order the messages travelled"></p>
+
+![Twenty attack texts in English and Arabic: the phrase list missed fourteen, the session rule held all twenty](docs/images/attacks.webp)
+
 ## Set it up
 
 ```bash
@@ -87,6 +99,10 @@ Hares does not contain the server itself, which still runs with your rights. Rea
 ## بالعربية
 
 حارس برنامج يقف بين الوكيل الذكي وخوادم MCP. يظهر للوكيل الأدوات التي تسمح بها فقط، ويمنع الخادم من تغيير أداة بعد موافقتك، ويغلق الأدوات الحساسة بمجرد أن يقرأ الوكيل محتوى غير موثوق، ويحجب كلمات السر والمفاتيح.
+
+## Credits
+
+Photographs: Bab Zuwayla at dusk by Djehouty, and a door fragment inside the gate by R Prazeres, both CC BY-SA 4.0. Typefaces: Source Serif 4, JetBrains Mono, Reem Kufi and Amiri, SIL Open Font License. See [CREDITS.md](CREDITS.md).
 
 ## More
 
