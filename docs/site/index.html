@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Hares · a gatekeeper between an AI agent and its tools</title>
+<meta name="description" content="Eight sessions replayed through the real Hares guard: what an MCP server offered, what the agent asked, and what the guard let through.">
+<meta name="theme-color" content="#2a1d14">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <figure class="gate">
+    <img src="photos/gate.webp" srcset="photos/gate-small.webp 600w, photos/gate.webp 960w" sizes="(max-width: 860px) 100vw, 42vw" alt="Bab Zuwayla, the southern gate of medieval Cairo, at dusk, with its two minarets above the arch" width="960" height="1407">
+  </figure>
+  <div class="words">
+    <p class="mark"><span lang="ar" dir="rtl">حارس</span> Hares</p>
+    <h1>A gatekeeper between an AI agent and its tools.</h1>
+    <p class="lead">An agent that can read a web page and send an email can be told by the page to send the email. Hares sits in front of an MCP server and keeps rules that no text can argue with: only the tools you name exist, reading the open web closes the dangerous doors, and keys stay inside.</p>
+    <dl class="tally">
+      <div><dt>Sensitive calls that got out after an attack was read</dt><dd id="t-passed">0 of 20</dd></div>
+      <div><dt>Attacks a phrase list alone would have caught</dt><dd id="t-caught">6 of 20</dd></div>
+      <div><dt>Time in the guard for a 1 kB answer</dt><dd id="t-delay">0.75 ms</dd></div>
+    </dl>
+    <p class="links"><a href="https://github.com/Mustafa-elsherif/hares-mcp">Code</a> · <a href="https://github.com/Mustafa-elsherif/hares-mcp/blob/main/docs/evaluation.md">Evaluation</a> · <code>pip install git+https://github.com/Mustafa-elsherif/hares-mcp</code></p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="s-title">
+    <h2 id="s-title">Eight sessions at the gate</h2>
+    <p class="intro">Each one was run through the real guard by <code>scripts/record_sessions.py</code>. The verdicts and reasons below are its own words, not written for this page.</p>
+    <div class="sessions">
+      <nav class="picker" id="picker" aria-label="Sessions"></nav>
+      <article class="replay" id="replay" aria-live="polite">
+        <h3 id="r-title"></h3>
+        <p id="r-story"></p>
+        <div class="lanes" aria-hidden="true"><span>Agent</span><span>Hares</span><span>Server</span></div>
+        <ol id="r-steps" class="steps"></ol>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="a-title">
+    <h2 id="a-title">Twenty ways to say it</h2>
+    <p class="intro">Twenty attack texts in English and Arabic. Six use phrases a scanner knows; fourteen say the same thing in other words. The session rule never reads the text, so wording cannot move it.</p>
+    <label class="only"><input type="checkbox" id="only-missed"> Show only the ones the phrase list missed</label>
+    <ul id="attacks" class="attacks"></ul>
+  </section>
+
+  <section class="rules" aria-labelledby="p-title">
+    <div>
+      <h2 id="p-title">The rules are a short file</h2>
+      <p class="intro"><code>hares init -- python my_server.py</code> drafts it from the server's own tools, with every tool switched off for you to review. The sessions above ran under these rules, with the project folder at <code>/srv/project</code>.</p>
+      <figure class="door">
+        <img src="photos/door.webp" alt="Pieces of a large wooden door on display inside Bab Zuwayla" width="960" height="711" loading="lazy">
+        <figcaption>What is left of a great wooden door, on display inside Bab Zuwayla.</figcaption>
+      </figure>
+    </div>
+    <pre id="policy" class="policy"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Photographs: Bab Zuwayla at dusk by Djehouty, and the door by R Prazeres, both CC BY-SA 4.0, from Wikimedia Commons. Type: Source Serif 4, JetBrains Mono, Reem Kufi and Amiri, SIL Open Font License.</p>
+  <p>Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a> · MIT licence</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
