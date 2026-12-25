@@ -28,6 +28,10 @@ It is plain Python with no runtime dependencies.
 
 ![Twenty attack texts in English and Arabic: the phrase list missed fourteen, the session rule held all twenty](docs/images/attacks.webp)
 
+## How it works
+
+![How it works. AI agent: Asks for a tool. Hares: Is the tool on the list, and are its arguments allowed? (Refused, with a reason). Fingerprint: Has the tool changed its description since you approved it? (Locked). MCP server: Only approved calls arrive. Audit log: Every call in a chain that shows if someone edits it.](docs/diagrams/how-it-works.webp)
+
 ## Set it up
 
 ```bash
@@ -84,6 +88,8 @@ docker run --rm -i -v "$PWD/project:/work" hares run -- python /work/my_server.p
 The image needs the server's own runtime, so for most servers you extend it with a line that installs the server.
 
 ## Does it work?
+
+![Under attack. Twenty attacks hidden in text that the agent reads and obeys.](docs/diagrams/results.webp)
 
 | Test | Result |
 |---|---|
